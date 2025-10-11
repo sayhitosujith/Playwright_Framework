@@ -1,0 +1,52 @@
+name: Playwright Tests - Naukri
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  smoke_P1:
+    name: Run P1 Smoke Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+
+      - name: Run @P1 tests
+        run: npx playwright test --grep "@P1"
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: P1-report
+          path: playwright-report
+
+  regression_P2:
+    name: Run P2 Regression Tests
+    runs-on: ubuntu-latest
+    needs: smoke_P1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npx playwright test --grep "@P2"
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: P2-report
+          path: playwright-report
