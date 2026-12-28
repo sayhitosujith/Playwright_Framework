@@ -12,7 +12,7 @@ function getIndiaTime() {
   return Object.fromEntries(parts.map(({ type, value }) => [type, value]));
 }
 
-test('GreytHR attendance sign-out @P1 @Attendance', async ({ page }) => {
+test('GreytHR attendance sign-out @P2 @Regression', async ({ page }) => {
   const loginId = process.env.GREYTHR_LOGIN_ID;
   const password = process.env.GREYTHR_PASSWORD;
   const indiaTime = getIndiaTime();
