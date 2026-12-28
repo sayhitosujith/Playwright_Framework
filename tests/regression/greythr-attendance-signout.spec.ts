@@ -19,12 +19,12 @@ test('GreytHR attendance sign-out @P2 @Regression', async ({ page }) => {
   const indiaTime = getIndiaTime();
   const weekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(indiaTime.weekday);
   const isAfterScheduleTime =
-    indiaTime.hour === '23' && Number(indiaTime.minute) >= 30;
+    indiaTime.hour === '22' && Number(indiaTime.minute) >= 30;
 
   test.skip(process.env.GREYTHR_ENABLE_ATTENDANCE_SIGNOUT !== 'true',
     'Set GREYTHR_ENABLE_ATTENDANCE_SIGNOUT=true to enable the live attendance sign-out.');
   test.skip(!weekday || !isAfterScheduleTime,
-    'Attendance sign-out only runs on weekdays after 11:30 PM India time.');
+    'Attendance sign-out only runs on weekdays after 10:30 PM India time.');
   expect(loginId, 'GREYTHR_LOGIN_ID must be set').toBeTruthy();
   expect(password, 'GREYTHR_PASSWORD must be set').toBeTruthy();
 
