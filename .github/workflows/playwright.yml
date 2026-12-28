@@ -5,7 +5,7 @@ on:
     branches: [ main ]
   pull_request:
   schedule:
-    - cron: '0 17 * * 1-5'
+    - cron: '5 17 * * 1-5'
 
 jobs:
   smoke_P1:
