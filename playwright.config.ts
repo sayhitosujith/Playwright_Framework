@@ -14,5 +14,5 @@ export default defineConfig({
     { name: 'Chromium', use: { ...devices['Desktop Chrome'] } },
     // { name: 'Firefox', use: { ...devices['Desktop Firefox'] } }
   ],
-  reporter: [['list'], ['html', { outputFolder: 'playwright-report' }]],
+  reporter: [['list'], ['./reporters/extent-html-reporter.ts']],
 });

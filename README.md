@@ -25,3 +25,10 @@ npx playwright test
 ```
 
 Credentials are stored in `data/testdata.json` as placeholders — replace with local values before running if you want to test real login.
+
+Playwright writes a standalone Extent-style HTML report to `extent-report/index.html` after each run. Open it with:
+```bash
+npm run report
+```
+
+The GreytHR smoke test reads `GREYTHR_LOGIN_ID` and `GREYTHR_PASSWORD` from the environment. It records attendance as Office on Tuesday/Wednesday and Work from Home Monday/Thursday/Friday; weekends are skipped, and an existing signed-in state is left unchanged. This test submits a real attendance sign-in when needed.

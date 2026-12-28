@@ -21,6 +21,7 @@
   "include": [
     "tests",
     "pages",
+    "reporters",
     "utils",
     "playwright.config.ts"
   ]

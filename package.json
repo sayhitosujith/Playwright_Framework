@@ -5,10 +5,11 @@
   "scripts": {
     "test": "npx playwright test",
     "build": "tsc",
-    "report": "npx playwright show-report"
+    "report": "node scripts/open-extent-report.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.0",
+    "@types/node": "^26.6.12",
     "typescript": "^5.0.0"
   },
   "description": "This is a ready-to-run Playwright Test framework (TypeScript) targeted at the Naukri login page.",
