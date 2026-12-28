@@ -8,7 +8,7 @@ on:
 jobs:
   smoke_P1:
     name: Run P1 Smoke Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -22,20 +22,24 @@ jobs:
         run: npm ci
 
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps
+        run: npx playwright install --with-deps chromium
 
       - name: Run @P1 tests
         run: npx playwright test --grep "@P1"
+        env:
+          GREYTHR_LOGIN_ID: ${{ secrets.GREYTHR_LOGIN_ID }}
+          GREYTHR_PASSWORD: ${{ secrets.GREYTHR_PASSWORD }}
 
       - name: Upload report
         uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: P1-report
-          path: playwright-report
+          path: extent-report
 
   regression_P2:
     name: Run P2 Regression Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: smoke_P1
     steps:
       - uses: actions/checkout@v4
@@ -43,10 +47,11 @@ jobs:
         with:
           node-version: 20
       - run: npm ci
-      - run: npx playwright install --with-deps
+      - run: npx playwright install --with-deps chromium
       - run: npx playwright test --grep "@P2"
       - name: Upload report
         uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: P2-report
-          path: playwright-report
+          path: extent-report

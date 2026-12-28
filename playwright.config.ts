@@ -6,7 +6,7 @@ export default defineConfig({
   retries: 1,
   use: {
     baseURL: 'https://www.naukri.com/',
-    headless: false,
+    headless: Boolean(process.env.CI),
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure'
   },

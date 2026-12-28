@@ -34,4 +34,30 @@ export class GreytHrLoginPage {
       .toBeVisible({ timeout: 30_000 });
     return 'signed-in';
   }
+
+  async signOutFromAttendance() {
+    const attendanceButton = this.page.getByRole('button', { name: /^(Sign In|Sign Out)$/ }).first();
+    await expect(attendanceButton).toBeVisible({ timeout: 15_000 });
+
+    if (await attendanceButton.innerText() === 'Sign In') {
+      return 'already-signed-out';
+    }
+
+    await attendanceButton.click();
+    const signOutButtons = this.page.getByRole('button', { name: 'Sign Out', exact: true });
+
+    await expect.poll(async () => {
+      const signInCount = await this.page.getByRole('button', { name: 'Sign In', exact: true }).count();
+      const signOutCount = await signOutButtons.count();
+      return signInCount > 0 || signOutCount > 1;
+    }, { timeout: 15_000 }).toBe(true);
+
+    if (await signOutButtons.count() > 1) {
+      await signOutButtons.last().click();
+    }
+
+    await expect(this.page.getByRole('button', { name: 'Sign In', exact: true }).first())
+      .toBeVisible({ timeout: 30_000 });
+    return 'signed-out';
+  }
 }
