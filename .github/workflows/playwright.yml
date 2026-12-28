@@ -4,10 +4,13 @@ on:
   push:
     branches: [ main ]
   pull_request:
+  schedule:
+    - cron: '30 17 * * 1-5'
 
 jobs:
   smoke_P1:
     name: Run P1 Smoke Tests
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
@@ -39,6 +42,7 @@ jobs:
 
   regression_P2:
     name: Run P2 Regression Tests
+    if: always() && (github.event_name == 'schedule' || needs.smoke_P1.result == 'success')
     runs-on: ubuntu-24.04
     needs: smoke_P1
     steps:
@@ -49,6 +53,10 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test --grep "@P2"
+        env:
+          GREYTHR_LOGIN_ID: ${{ secrets.GREYTHR_LOGIN_ID }}
+          GREYTHR_PASSWORD: ${{ secrets.GREYTHR_PASSWORD }}
+          GREYTHR_ENABLE_ATTENDANCE_SIGNOUT: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
       - name: Upload report
         uses: actions/upload-artifact@v4
         if: always()
