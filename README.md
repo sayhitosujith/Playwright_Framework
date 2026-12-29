@@ -33,4 +33,4 @@ npm run report
 
 The GreytHR smoke test reads `GREYTHR_LOGIN_ID` and `GREYTHR_PASSWORD` from the environment. It records attendance as Office on Tuesday/Wednesday and Work from Home Monday/Thursday/Friday; weekends are skipped, and an existing signed-in state is left unchanged. This test submits a real attendance sign-in when needed.
 
-The GreytHR attendance sign-out regression test in `tests/regression/greythr-attendance-signout.spec.ts` runs from GitHub Actions on weekdays at 10:45 PM Asia/Kolkata time. It leaves an already-signed-out account unchanged. Configure the `GREYTHR_LOGIN_ID` and `GREYTHR_PASSWORD` repository Actions secrets for the scheduled sign-out; this records a real attendance event. The test remains disabled for manual and non-scheduled workflow runs.
+GitHub Actions schedules GreytHR attendance Sign In at 11:00 AM IST and Sign Out at 11:00 PM IST, Monday through Friday. Sign In uses Office Tuesday/Wednesday and Work from Home Monday/Thursday/Friday. Both actions record real attendance events and use the `GREYTHR_LOGIN_ID` and `GREYTHR_PASSWORD` repository Actions secrets. Push and pull-request runs do not submit attendance punches.
